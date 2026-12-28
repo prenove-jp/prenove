@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PreNove（プレノベ）</title>
+<style>
+  :root { --bg: #121218; --card: #1e1e2a; --sub: #262638; --border: #323248; --text: #f4f4f8; --muted: #9a9ab0; --accent: #5865f2; --green: #00c896; }
+  body.light { --bg: #f4f5f8; --card: #ffffff; --sub: #eef0f6; --border: #dcdce6; --text: #181824; --muted: #66667a; --accent: #4752c4; --green: #00a87e; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; }
+  body { background: var(--bg); color: var(--text); min-height: 100dvh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; transition: 0.2s; }
+  .header { width: 100%; max-width: 460px; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+  .brand { font-size: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .brand span { color: var(--green); font-size: 11px; background: var(--sub); padding: 2px 7px; border-radius: 6px; }
+  .header-btns { display: flex; gap: 6px; }
+  .pill-btn { background: var(--sub); color: var(--text); border: 1px solid var(--border); padding: 6px 11px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+  .pill-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  #homeView { width: 92%; max-width: 440px; padding: 18px 0 40px; }
+  .search-box { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 11px 14px; border-radius: 12px; font-size: 14px; margin-bottom: 16px; }
+  .sec-title { font-size: 13px; font-weight: bold; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
+  #workList { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .work-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.15s; }
+  .work-card:active { transform: scale(0.97); }
+  .work-thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: linear-gradient(135deg, #2b32b2, #1488cc); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .work-thumb.rpg { background: linear-gradient(135deg, #11998e, #38ef7d); }
+  .work-thumb.custom { background: linear-gradient(135deg, #8e2de2, #4a00e0); }
+ .work-info { padding: 10px 12px 12px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+  .work-tag { display: inline-block; font-size: 10px; font-weight: bold; color: var(--accent); background: var(--sub); padding: 2px 6px; border-radius: 5px; margin-bottom: 5px; align-self: flex-start; }
+  .work-title { font-size: 13px; font-weight: bold; line-height: 1.4; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .work-meta { font-size: 10px; color: var(--green); font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #playerView { display: none; width: 100%; flex-direction: column; align-items: center; flex-grow: 1; justify-content: center; padding: 14px 0 20px; }
+  .card-container { width: 90%; max-width: 400px; height: 70dvh; position: relative; touch-action: pan-y; }
+  .card { width: 100%; height: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 16px 36px rgba(0,0,0,0.25); transition: transform 0.22s ease, opacity 0.22s ease; }
+  .card-img { width: 100%; height: 40%; object-fit: cover; border-bottom: 1px solid var(--border); display: none; }
+  .card-body { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1; overflow-y: auto; }
+  .scene-tag { font-size: 11px; color: var(--accent); font-weight: bold; letter-spacing: 1px; margin-bottom: 10px; }
+  .story-text { font-size: 17px; line-height: 1.75; white-space: pre-line; flex-grow: 1; display: flex; align-items: center; }
+  .choices { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+  .choice-btn { background: var(--accent); color: #fff; border: none; padding: 14px 16px; border-radius: 14px; font-size: 14px; font-weight: bold; text-align: left; }
+  .end-card { background: var(--sub); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-top: 12px; }
+  .end-badge { font-size: 11px; color: #ffb84d; font-weight: bold; margin-bottom: 4px; }
+  .game-name { font-size: 15px; font-weight: bold; margin-bottom: 4px; }
+  .game-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .store-btn { display: block; width: 100%; background: var(--green); color: #0a1f1a; text-align: center; padding: 11px; border-radius: 10px; font-weight: bold; text-decoration: none; font-size: 13px; border: none; cursor: pointer; }
+  .nav-hint { margin-top: 14px; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 12px; }
+  .nav-btn { background: none; border: 1px solid var(--border); color: var(--text); padding: 7px 14px; border-radius: 20px; font-size: 12px; }
+  #editorView { display: none; width: 92%; max-width: 440px; padding: 16px 0 50px; }
+  .editor-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+  .editor-header { font-size: 13px; font-weight: bold; color: var(--accent); margin-bottom: 8px; }
+  .field-label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+  .ed-input, .ed-textarea, .ed-select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 10px; font-size: 14px; }
+  .ed-textarea { height: 78px; resize: vertical; line-height: 1.5; }
+  .img-preview { width: 100%; max-height: 130px; object-fit: cover; border-radius: 10px; margin-top: 8px; display: none; }
+  .save-bar { position: sticky; bottom: 14px; width: 100%; display: flex; gap: 8px; }
+  .primary-btn { flex: 1; background: var(--green); color: #0a1f1a; border: none; padding: 13px; border-radius: 14px; font-size: 14px; font-weight: bold; }
+  .share-btn { background: var(--accent); color: #fff; border: none; padding: 13px 14px; border-radius: 14px; font-size: 13px; font-weight: bold; }
+  .add-btn { width: 100%; background: var(--sub); color: var(--text); border: 1px dashed var(--accent); padding: 12px; border-radius: 14px; font-size: 14px; font-weight: bold; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="brand" onclick="switchView('home')">PreNove <span>プレノベ</span></div>
+  <div class="header-btns">
+    <button class="pill-btn" onclick="toggleTheme()">🌓</button>
+    <button class="pill-btn" onclick="switchView('home')">🏠 一覧</button>
+    <button class="pill-btn primary" onclick="switchView('editor')">✏️ 作る</button>
+  </div>
+</div>
+<div id="homeView">
+  <input type="text" class="search-box" id="searchInput" placeholder="🔍 作品名・ジャンル・ゲーム名で検索..." oninput="renderHome()">
+  <div class="sec-title"><span>ピックアップ・新着プレノベ</span><span id="workCount">3作品</span></div>
+  <div id="workList"></div>
+</div>
+<div id="playerView">
+  <div class="card-container" id="cardArea">
+    <div class="card" id="card">
+      <img id="cardImg" class="card-img" src="" alt="">
+      <div class="card-body">
+        <div><div class="scene-tag" id="sceneTag"></div><div class="story-text" id="storyText"></div></div>
+        <div id="actionArea"></div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-hint">
+    <button class="nav-btn" onclick="prevScene()">← 戻る</button>
+    <span id="hintText">左にスライドで次へ →</span>
+    <button class="nav-btn" onclick="nextScene()">次へ →</button>
+  </div>
+</div>
+<div id="editorView">
+  <div id="sceneEditors"></div>
+  <button class="add-btn" onclick="addNewScene()">＋ 新しいシーン（枠）を追加</button>
+  <div class="save-bar">
+    <button class="primary-btn" onclick="saveAndPlay()">▶ 保存して遊ぶ</button>
+    <button class="share-btn" onclick="copyShareUrl()">🔗 共有URL</button>
+  </div>
+</div>
+<script>
+const sample1 = {
+  id: "sample1", genre: "ホラー・ミステリー体験版", workTitle: "【サンプル】深夜2時の赤い箱（プロローグ体験）", thumb: "",
+  summary: "選択肢ひとつで運命が変わる短編ホラー。本編ノベルゲームの導入を体験！",
+  gameTitle: "本編：深夜2時の切符（※公式サンプル）", gameDesc: "実際の作品では、ここに対応機種や本編ゲームのストアリンクが表示されます", gameUrl: "",
+  scenes: {
+    start: { tag: "SCENE 01 / 導入", text: "深夜2時。スマホの画面が突然真っ暗になり、見知らぬ通知が届いた。\n\n『部屋にある“赤い箱”を、絶対に開けないでください』", image: "", type: "next", next: "s2", choiceA: "", targetA: "s2", choiceB: "", targetB: "s2", endLabel: "" },
+    s2: { tag: "SCENE 02 / 選択", text: "机の上を見ると、確かに見覚えのない小さな赤い箱が置かれている。\n\n中から、かすかに秒針のような音が聞こえる。", image: "", type: "choice", next: "rA", choiceA: "A. 警告を無視して箱を開ける", targetA: "rA", choiceB: "B. ベランダの外へ放り投げる", targetB: "rB", endLabel: "" },
+    rA: { tag: "ROUTE A / 禁忌", text: "フタを開けた瞬間、中に入っていたのは1枚の古い切符だった。\n\n次の瞬間、部屋のドアが激しくノックされる——！", image: "", type: "end", next: "", choiceA: "", targetA: "", choiceB: "", targetB: "", endLabel: "END 01：招かれざる客（サンプル）" },
+    rB: { tag: "ROUTE B / 回避", text: "窓を開けて箱を投げ捨てた直後、スマホが再び震えた。\n\n『……賢明な判断です。ですが、もう手遅れかもしれません』", image: "", type: "end", next: "", choiceA: "", targetA: "", choiceB: "", targetB: "", endLabel: "END 02：手遅れの警告（サンプル）" }
+  }
+};
+
+const sample2 = {
+  id: "sample2", genre: "ファンタジーRPG・世界観診断", workTitle: "【サンプル】30秒でわかる！王都ギルド入団テスト", thumb: "",
+  summary: "RPGの世界観を体験しながら、あなたの戦闘スタイルを診断！本編のジョブ選びの参考に。",
+  gameTitle: "本編：蒼穹のクロニクル（※公式サンプル）", gameDesc: "実際の作品では、ここに対応機種や本編ゲームのストアリンクが表示されます", gameUrl: "",
+  scenes: {
+    start: { tag: "TEST 01 / 状況判断", text: "冒険者ギルドの最終試験。\n\n目の前の森から巨大な魔物の咆哮が聞こえ、仲間が一人取り残されている！", image: "", type: "choice", next: "qA", choiceA: "A. 剣を抜いて正面から突撃する", targetA: "qA", choiceB: "B. 罠を仕掛けて仲間を裏から救出する", targetB: "qB", endLabel: "" },
+    qA: { tag: "RESULT A / 前衛タイプ", text: "迷わず仲間を守るその勇気は本物だ！\n\nあなたは最前線でパーティを支える『聖騎士（パラディン）』の素質がある。", image: "", type: "end", next: "", choiceA: "", targetA: "", choiceB: "", targetB: "", endLabel: "診断結果：聖騎士タイプ（サンプル）" },
+    qB: { tag: "RESULT B / 策士タイプ", text: "冷静に戦況を見極めるその頭脳は見事だ！\n\nあなたは戦場を支配する『影の魔導師（ソーサラー）』の素質がある。", image: "", type: "end", next: "", choiceA: "", targetA: "", choiceB: "", targetB: "", endLabel: "診断結果：影の魔導師タイプ（サンプル）" }
+  }
+};
+
+const blankWork = {
+  id: "mywork", genre: "オリジナル作品", workTitle: "【自作】新しいプレノベ作品（編集して作成）", thumb: "",
+  summary: "右上の「✏️ 作る」から文章やサムネ画像を入れて、自分だけの作品を作ろう！",
+  gameTitle: "紹介したいゲーム名を入力（未設定）", gameDesc: "「✏️ 作る」画面から本編ゲームのタイトルやURLを設定できます", gameUrl: "",
+  scenes: {
+    start: { tag: "SCENE 01", text: "右上の「✏️ 作る」ボタンから、ここの文章や画像を自由に書き換えられます！", image: "", type: "end", next: "start", choiceA: "選択肢A", targetA: "start", choiceB: "選択肢B", targetB: "start", endLabel: "SAMPLE END（編集用テンプレート）" }
+  }
+};
+let myWork = JSON.parse(localStorage.getItem("prenove_mywork") || "null") || blankWork;
+let activeWork = sample1, currentId = "start", historyStack = [], touchStartX = 0;
+
+function el(t, c, txt) { const n = document.createElement(t); if (c) n.className = c; if (txt !== undefined) n.textContent = txt; return n; }
+function toggleTheme() { document.body.classList.toggle("light"); }
+function switchView(v) {
+  document.getElementById("homeView").style.display = v === "home" ? "block" : "none";
+  document.getElementById("playerView").style.display = v === "player" ? "flex" : "none";
+  document.getElementById("editorView").style.display = v === "editor" ? "block" : "none";
+  if (v === "home") renderHome();
+  if (v === "editor") renderEditor();
+}
+
+function renderHome() {
+  const q = document.getElementById("searchInput").value.toLowerCase();
+  const list = document.getElementById("workList"); list.innerHTML = "";
+  const works = [sample1, sample2, myWork].filter(w => (w.workTitle + w.genre + w.summary + w.gameTitle).toLowerCase().includes(q));
+  document.getElementById("workCount").textContent = works.length + "作品";
+  works.forEach(w => {
+    const card = el("div", "work-card");
+    if (w.thumb) {
+      const img = el("img", "work-thumb"); img.src = w.thumb; card.appendChild(img);
+    } else {
+      const cls = w.id === "sample2" ? "work-thumb rpg" : w.id === "mywork" ? "work-thumb custom" : "work-thumb";
+      const icon = w.id === "sample2" ? "⚔️" : w.id === "mywork" ? "✨" : "🕯️";
+      card.appendChild(el("div", cls, icon));
+    }
+    const info = el("div", "work-info");
+    const top = el("div");
+    top.appendChild(el("div", "work-tag", w.genre.split("・")[0]));
+    top.appendChild(el("div", "work-title", w.workTitle));
+    info.appendChild(top);
+    info.appendChild(el("div", "work-meta", "🎮 " + w.gameTitle));
+    card.appendChild(info);
+    card.onclick = () => { activeWork = w; currentId = "start"; historyStack = []; switchView("player"); renderPlayer(); };
+    list.appendChild(card);
+  });
+}
+function renderPlayer() {
+  const s = activeWork.scenes[currentId] || activeWork.scenes.start;
+  document.getElementById("sceneTag").textContent = s.tag;
+  document.getElementById("storyText").textContent = s.text;
+  const imgEl = document.getElementById("cardImg");
+  if (s.image) { imgEl.src = s.image; imgEl.style.display = "block"; } else { imgEl.style.display = "none"; }
+  const act = document.getElementById("actionArea"), hint = document.getElementById("hintText"); act.innerHTML = "";
+  if (s.type === "choice") {
+    const d = el("div", "choices");
+    if (s.choiceA) { const b = el("button", "choice-btn", s.choiceA); b.onclick = () => goTo(s.targetA); d.appendChild(b); }
+    if (s.choiceB) { const b = el("button", "choice-btn", s.choiceB); b.onclick = () => goTo(s.targetB); d.appendChild(b); }
+    act.appendChild(d); hint.textContent = "選択肢をタップ";
+  } else if (s.type === "end") {
+    const box = el("div", "end-card");
+    box.appendChild(el("div", "end-badge", s.endLabel || "GAME PROMOTION"));
+    box.appendChild(el("div", "game-name", activeWork.gameTitle));
+    box.appendChild(el("div", "game-desc", activeWork.gameDesc));
+    if (activeWork.gameUrl && activeWork.gameUrl.startsWith("http")) {
+      const a = el("a", "store-btn", "▶ 本編ゲームをチェックする"); a.href = activeWork.gameUrl; a.target = "_blank";
+      box.appendChild(a);
+    } else {
+      const btnText = activeWork.id === "mywork" ? "✏️ この作品を編集してみる" : "✏️ サンプル体験完了！自分でも作る";
+      const btn = el("button", "store-btn", btnText);
+      btn.onclick = () => switchView("editor");
+      box.appendChild(btn);
+    }
+    act.appendChild(box); hint.textContent = "END";
+  } else { hint.textContent = "← スライドで次へ"; }
+}
+
+function goTo(id) { if (!activeWork.scenes[id]) return; historyStack.push(currentId); currentId = id; animateCard(); }
+function nextScene() { const s = activeWork.scenes[currentId]; if (s && s.type === "next" && s.next) goTo(s.next); }
+function prevScene() { if (historyStack.length > 0) { currentId = historyStack.pop(); animateCard(); } }
+function animateCard() {
+  const c = document.getElementById("card"); c.style.opacity = "0"; c.style.transform = "translateX(-20px)";
+  setTimeout(() => { renderPlayer(); c.style.transform = "translateX(20px)"; setTimeout(() => { c.style.opacity = "1"; c.style.transform = "translateX(0)"; }, 30); }, 140);
+}
+function makeInput(val, fn) { const i = el("input", "ed-input"); i.type = "text"; i.value = val || ""; i.oninput = e => fn(e.target.value); return i; }
+function makeSelect(keys, selKey, fn) {
+  const sel = el("select", "ed-select");
+  keys.forEach(k => { const o = el("option", "", k + " (" + myWork.scenes[k].tag + ")"); o.value = k; if (k === selKey) o.selected = true; sel.appendChild(o); });
+  sel.onchange = e => fn(e.target.value); return sel;
+}
+
+function renderEditor() {
+  const c = document.getElementById("sceneEditors"); c.innerHTML = "";
+  const keys = Object.keys(myWork.scenes);
+  const meta = el("div", "editor-box");
+  meta.appendChild(el("div", "editor-header", "📝 作品情報＆サムネ・紹介ゲーム設定"));
+  meta.appendChild(el("div", "field-label", "🖼️ 一覧用サムネイル画像（キャラ絵など）"));
+  const thInp = el("input", "ed-input"); thInp.type = "file"; thInp.accept = "image/*";
+  thInp.onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { myWork.thumb = ev.target.result; }; r.readAsDataURL(f); };
+  meta.appendChild(thInp);
+  meta.appendChild(el("div", "field-label", "プレノベ作品タイトル")); meta.appendChild(makeInput(myWork.workTitle, v => myWork.workTitle = v));
+  meta.appendChild(el("div", "field-label", "ジャンル・タグ")); meta.appendChild(makeInput(myWork.genre, v => myWork.genre = v));
+  meta.appendChild(el("div", "field-label", "あらすじ")); meta.appendChild(makeInput(myWork.summary, v => myWork.summary = v));
+  meta.appendChild(el("div", "field-label", "紹介する本編ゲーム名")); meta.appendChild(makeInput(myWork.gameTitle, v => myWork.gameTitle = v));
+  meta.appendChild(el("div", "field-label", "対応機種・アピール文")); meta.appendChild(makeInput(myWork.gameDesc, v => myWork.gameDesc = v));
+  meta.appendChild(el("div", "field-label", "本編ゲームのURL（https://...）")); meta.appendChild(makeInput(myWork.gameUrl, v => myWork.gameUrl = v));
+  c.appendChild(meta);
+
+  keys.forEach((key, idx) => {
+    const s = myWork.scenes[key]; const box = el("div", "editor-box");
+    box.appendChild(el("div", "editor-header", "枠 #" + (idx + 1) + "（ID: " + key + "）"));
+    box.appendChild(el("div", "field-label", "見出し")); box.appendChild(makeInput(s.tag, v => s.tag = v));
+    box.appendChild(el("div", "field-label", "📷 シーン画像（任意）"));
+    const fInp = el("input", "ed-input"); fInp.type = "file"; fInp.accept = "image/*";
+    const prev = el("img", "img-preview");
+    if (s.image) { prev.src = s.image; prev.style.display = "block"; }
+    fInp.onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { s.image = ev.target.result; prev.src = ev.target.result; prev.style.display = "block"; }; r.readAsDataURL(f); };
+    box.appendChild(fInp); box.appendChild(prev);
+    box.appendChild(el("div", "field-label", "本文"));
+    const ta = el("textarea", "ed-textarea"); ta.value = s.text; ta.oninput = e => s.text = e.target.value; box.appendChild(ta);
+    box.appendChild(el("div", "field-label", "この枠の終わり方"));
+    const tSel = el("select", "ed-select");
+    [["next", "スライドで次へ"], ["choice", "選択肢（2分岐）"], ["end", "エンディング"]].forEach(p => { const o = el("option", "", p[1]); o.value = p[0]; if (s.type === p[0]) o.selected = true; tSel.appendChild(o); });
+    tSel.onchange = e => { s.type = e.target.value; renderEditor(); }; box.appendChild(tSel);
+    if (s.type === "next") { box.appendChild(el("div", "field-label", "次の枠")); box.appendChild(makeSelect(keys, s.next, v => s.next = v)); }
+    else if (s.type === "choice") {
+      box.appendChild(el("div", "field-label", "選択肢A")); box.appendChild(makeInput(s.choiceA, v => s.choiceA = v));
+      box.appendChild(el("div", "field-label", "Aの飛び先")); box.appendChild(makeSelect(keys, s.targetA, v => s.targetA = v));
+      box.appendChild(el("div", "field-label", "選択肢B")); box.appendChild(makeInput(s.choiceB, v => s.choiceB = v));
+      box.appendChild(el("div", "field-label", "Bの飛び先")); box.appendChild(makeSelect(keys, s.targetB, v => s.targetB = v));
+    } else if (s.type === "end") { box.appendChild(el("div", "field-label", "エンディング名")); box.appendChild(makeInput(s.endLabel, v => s.endLabel = v)); }
+    c.appendChild(box);
+  });
+}
+
+function addNewScene() {
+  const id = "s_" + (Object.keys(myWork.scenes).length + 1);
+  myWork.scenes[id] = { tag: "NEW SCENE", text: "新しいシーンの文章を入力。", image: "", type: "end", next: "start", choiceA: "選択肢A", targetA: "start", choiceB: "選択肢B", targetB: "start", endLabel: "END" };
+  renderEditor();
+}
+
+function saveAndPlay() {
+  try { localStorage.setItem("prenove_mywork", JSON.stringify(myWork)); } catch(e) {}
+  activeWork = myWork; currentId = "start"; historyStack = []; switchView("player"); renderPlayer();
+}
+
+function copyShareUrl() {
+  const shareObj = JSON.parse(JSON.stringify(myWork)); shareObj.thumb = "";
+  Object.keys(shareObj.scenes).forEach(k => shareObj.scenes[k].image = "");
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(shareObj))));
+  const url = location.href.split("#")[0] + "#work=" + encoded;
+  if (navigator.clipboard) navigator.clipboard.writeText(url);
+  alert("共有用URLをコピーしました！（※URL共有時はテキストのみ反映されます）");
+}
+
+window.addEventListener("load", () => {
+  if (location.hash.startsWith("#work=")) {
+    try { const d = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6))))); activeWork = d; currentId = "start"; switchView("player"); renderPlayer(); return; } catch(e) {}
+  }
+  renderHome();
+});
+
+const cardArea = document.getElementById("cardArea");
+cardArea.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; });
+cardArea.addEventListener("touchend", e => { const d = touchStartX - e.changedTouches[0].screenX; if (d > 50) nextScene(); if (d < -50) prevScene(); });
+</script>
+</body>
+</html>
+
