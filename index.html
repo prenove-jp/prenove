@@ -13,21 +13,22 @@
   .brand { font-size: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 6px; }
   .brand span { color: var(--green); font-size: 11px; background: var(--sub); padding: 2px 7px; border-radius: 6px; }
   .header-btns { display: flex; gap: 6px; }
-  .pill-btn { background: var(--sub); color: var(--text); border: 1px solid var(--border); padding: 6px 11px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+  .pill-btn { background: var(--sub); color: var(--text); border: 1px solid var(--border); padding: 6px 11px; border-radius: 20px; font-size: 12px; font-weight: bold; cursor: pointer; }
   .pill-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
   #homeView { width: 92%; max-width: 440px; padding: 18px 0 40px; }
   .search-box { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 11px 14px; border-radius: 12px; font-size: 14px; margin-bottom: 16px; }
+  .search-box::placeholder { color: var(--muted); opacity: 1; }
   .sec-title { font-size: 13px; font-weight: bold; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; }
-  #workList { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #workList { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: stretch; }
   .work-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.15s; }
   .work-card:active { transform: scale(0.97); }
-  .work-thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: linear-gradient(135deg, #2b32b2, #1488cc); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .work-thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: linear-gradient(135deg, #2b32b2, #1488cc); display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; }
   .work-thumb.rpg { background: linear-gradient(135deg, #11998e, #38ef7d); }
   .work-thumb.custom { background: linear-gradient(135deg, #8e2de2, #4a00e0); }
- .work-info { padding: 10px 12px 12px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+  .work-info { padding: 10px 12px 12px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; gap: 6px; }
   .work-tag { display: inline-block; font-size: 10px; font-weight: bold; color: var(--accent); background: var(--sub); padding: 2px 6px; border-radius: 5px; margin-bottom: 5px; align-self: flex-start; }
-  .work-title { font-size: 13px; font-weight: bold; line-height: 1.4; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .work-meta { font-size: 10px; color: var(--green); font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .work-title { font-size: 13px; font-weight: bold; line-height: 1.4; min-height: calc(13px * 1.4 * 2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .work-meta { font-size: 10px; color: var(--green); font-weight: bold; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
   #playerView { display: none; width: 100%; flex-direction: column; align-items: center; flex-grow: 1; justify-content: center; padding: 14px 0 20px; }
   .card-container { width: 90%; max-width: 400px; height: 70dvh; position: relative; touch-action: pan-y; }
   .card { width: 100%; height: 100%; background: var(--card); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 16px 36px rgba(0,0,0,0.25); transition: transform 0.22s ease, opacity 0.22s ease; }
@@ -36,25 +37,34 @@
   .scene-tag { font-size: 11px; color: var(--accent); font-weight: bold; letter-spacing: 1px; margin-bottom: 10px; }
   .story-text { font-size: 17px; line-height: 1.75; white-space: pre-line; flex-grow: 1; display: flex; align-items: center; }
   .choices { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-  .choice-btn { background: var(--accent); color: #fff; border: none; padding: 14px 16px; border-radius: 14px; font-size: 14px; font-weight: bold; text-align: left; }
+  .choice-btn { position: relative; overflow: hidden; background: var(--accent); color: #fff; border: none; padding: 14px 16px; border-radius: 14px; font-size: 14px; font-weight: bold; text-align: left; cursor: pointer; transition: transform 0.12s ease, filter 0.12s ease; }
+  .choice-btn:active { transform: scale(0.97); filter: brightness(1.1); }
+  .choice-btn::after { content: "→"; float: right; opacity: 0.8; }
   .end-card { background: var(--sub); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-top: 12px; }
   .end-badge { font-size: 11px; color: #ffb84d; font-weight: bold; margin-bottom: 4px; }
   .game-name { font-size: 15px; font-weight: bold; margin-bottom: 4px; }
-  .game-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .game-desc { font-size: 12px; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
   .store-btn { display: block; width: 100%; background: var(--green); color: #0a1f1a; text-align: center; padding: 11px; border-radius: 10px; font-weight: bold; text-decoration: none; font-size: 13px; border: none; cursor: pointer; }
-  .nav-hint { margin-top: 14px; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 12px; }
-  .nav-btn { background: none; border: 1px solid var(--border); color: var(--text); padding: 7px 14px; border-radius: 20px; font-size: 12px; }
-  #editorView { display: none; width: 92%; max-width: 440px; padding: 16px 0 50px; }
+  .nav-hint { margin-top: 14px; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+  .nav-btn { background: none; border: 1px solid var(--border); color: var(--text); padding: 7px 13px; border-radius: 20px; font-size: 12px; cursor: pointer; }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  #editorView { display: none; width: 92%; max-width: 440px; padding: 16px 0 60px; }
   .editor-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
   .editor-header { font-size: 13px; font-weight: bold; color: var(--accent); margin-bottom: 8px; }
   .field-label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+  .field-note { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
   .ed-input, .ed-textarea, .ed-select { width: 100%; background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 10px; border-radius: 10px; font-size: 14px; }
-  .ed-textarea { height: 78px; resize: vertical; line-height: 1.5; }
+  .ed-input::placeholder, .ed-textarea::placeholder { color: var(--muted); opacity: 1; }
+  .ed-textarea { min-height: 82px; resize: vertical; line-height: 1.5; }
+  .ed-textarea.short { min-height: 68px; }
   .img-preview { width: 100%; max-height: 130px; object-fit: cover; border-radius: 10px; margin-top: 8px; display: none; }
-  .save-bar { position: sticky; bottom: 14px; width: 100%; display: flex; gap: 8px; }
-  .primary-btn { flex: 1; background: var(--green); color: #0a1f1a; border: none; padding: 13px; border-radius: 14px; font-size: 14px; font-weight: bold; }
-  .share-btn { background: var(--accent); color: #fff; border: none; padding: 13px 14px; border-radius: 14px; font-size: 13px; font-weight: bold; }
-  .add-btn { width: 100%; background: var(--sub); color: var(--text); border: 1px dashed var(--accent); padding: 12px; border-radius: 14px; font-size: 14px; font-weight: bold; margin-bottom: 14px; }
+  .save-bar { position: sticky; bottom: 14px; width: 100%; display: flex; gap: 8px; z-index: 20; }
+  .primary-btn { flex: 1; background: var(--green); color: #0a1f1a; border: none; padding: 13px; border-radius: 14px; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .share-btn { background: var(--accent); color: #fff; border: none; padding: 13px 14px; border-radius: 14px; font-size: 13px; font-weight: bold; cursor: pointer; }
+  .add-btn { width: 100%; background: var(--sub); color: var(--text); border: 1px dashed var(--accent); padding: 12px; border-radius: 14px; font-size: 14px; font-weight: bold; margin-bottom: 10px; cursor: pointer; }
+  .reset-btn { width: 100%; background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 10px; border-radius: 12px; font-size: 12px; font-weight: bold; margin-bottom: 14px; cursor: pointer; }
+  .toast { position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(12px); background: rgba(24, 24, 36, 0.95); color: #fff; border: 1px solid var(--border); padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: bold; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 100; max-width: 90%; text-align: center; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
@@ -67,7 +77,7 @@
   </div>
 </div>
 <div id="homeView">
-  <input type="text" class="search-box" id="searchInput" placeholder="🔍 作品名・ジャンル・ゲーム名で検索..." oninput="renderHome()">
+  <input type="text" class="search-box" id="searchInput" placeholder="作品名・ジャンル・ゲーム名を入力して検索..." oninput="renderHome()">
   <div class="sec-title"><span>ピックアップ・新着プレノベ</span><span id="workCount">3作品</span></div>
   <div id="workList"></div>
 </div>
@@ -82,19 +92,21 @@
     </div>
   </div>
   <div class="nav-hint">
-    <button class="nav-btn" onclick="prevScene()">← 戻る</button>
+    <button class="nav-btn" id="prevBtn" onclick="prevScene()">← 戻る</button>
     <span id="hintText">左にスライドで次へ →</span>
-    <button class="nav-btn" onclick="nextScene()">次へ →</button>
+    <button class="nav-btn" id="nextBtn" onclick="nextScene()">次へ →</button>
   </div>
 </div>
 <div id="editorView">
   <div id="sceneEditors"></div>
   <button class="add-btn" onclick="addNewScene()">＋ 新しいシーン（枠）を追加</button>
+  <button class="reset-btn" onclick="resetMyWork()">↺ 入力内容を空欄（初期状態）に戻す</button>
   <div class="save-bar">
     <button class="primary-btn" onclick="saveAndPlay()">▶ 保存して遊ぶ</button>
     <button class="share-btn" onclick="copyShareUrl()">🔗 共有URL</button>
   </div>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const sample1 = {
   id: "sample1", genre: "ホラー・ミステリー体験版", workTitle: "【サンプル】深夜2時の赤い箱（プロローグ体験）", thumb: "",
@@ -120,18 +132,37 @@ const sample2 = {
 };
 
 const blankWork = {
-  id: "mywork", genre: "オリジナル作品", workTitle: "【自作】新しいプレノベ作品（編集して作成）", thumb: "",
-  summary: "右上の「✏️ 作る」から文章やサムネ画像を入れて、自分だけの作品を作ろう！",
-  gameTitle: "紹介したいゲーム名を入力（未設定）", gameDesc: "「✏️ 作る」画面から本編ゲームのタイトルやURLを設定できます", gameUrl: "",
+  id: "mywork", genre: "", workTitle: "", thumb: "",
+  summary: "",
+  gameTitle: "", gameDesc: "", gameUrl: "",
   scenes: {
-    start: { tag: "SCENE 01", text: "右上の「✏️ 作る」ボタンから、ここの文章や画像を自由に書き換えられます！", image: "", type: "end", next: "start", choiceA: "選択肢A", targetA: "start", choiceB: "選択肢B", targetB: "start", endLabel: "SAMPLE END（編集用テンプレート）" }
+    start: { tag: "", text: "", image: "", type: "end", next: "start", choiceA: "", targetA: "start", choiceB: "", targetB: "start", endLabel: "" }
   }
 };
-let myWork = JSON.parse(localStorage.getItem("prenove_mywork") || "null") || blankWork;
-let activeWork = sample1, currentId = "start", historyStack = [], touchStartX = 0;
+
+function cloneBlankWork() {
+  return JSON.parse(JSON.stringify(blankWork));
+}
+
+function getFallbackNextId(work, curId) {
+  const keys = Object.keys((work && work.scenes) || {});
+  const curIdx = keys.indexOf(curId);
+  if (curIdx >= 0 && curIdx + 1 < keys.length) return keys[curIdx + 1];
+  return "";
+}
+
+let myWork = JSON.parse(localStorage.getItem("prenove_mywork") || "null") || cloneBlankWork();
+let activeWork = sample1, currentId = "start", historyStack = [], touchStartX = 0, toastTimer = null;
 
 function el(t, c, txt) { const n = document.createElement(t); if (c) n.className = c; if (txt !== undefined) n.textContent = txt; return n; }
 function toggleTheme() { document.body.classList.toggle("light"); }
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
 function switchView(v) {
   document.getElementById("homeView").style.display = v === "home" ? "block" : "none";
   document.getElementById("playerView").style.display = v === "player" ? "flex" : "none";
@@ -143,7 +174,12 @@ function switchView(v) {
 function renderHome() {
   const q = document.getElementById("searchInput").value.toLowerCase();
   const list = document.getElementById("workList"); list.innerHTML = "";
-  const works = [sample1, sample2, myWork].filter(w => (w.workTitle + w.genre + w.summary + w.gameTitle).toLowerCase().includes(q));
+  const works = [sample1, sample2, myWork].filter(w => {
+    const title = w.workTitle || "【自作】新しいプレノベ作品";
+    const genre = w.genre || "オリジナル作品";
+    const game = w.gameTitle || "本編ゲーム未設定";
+    return (title + genre + (w.summary || "") + game).toLowerCase().includes(q);
+  });
   document.getElementById("workCount").textContent = works.length + "作品";
   works.forEach(w => {
     const card = el("div", "work-card");
@@ -156,34 +192,50 @@ function renderHome() {
     }
     const info = el("div", "work-info");
     const top = el("div");
-    top.appendChild(el("div", "work-tag", w.genre.split("・")[0]));
-    top.appendChild(el("div", "work-title", w.workTitle));
+    const genreText = (w.genre || "オリジナル作品").split("・")[0];
+    const titleText = w.workTitle || "【自作】新しいプレノベ作品";
+    const gameText = w.gameTitle || "本編ゲーム未設定";
+    top.appendChild(el("div", "work-tag", genreText));
+    top.appendChild(el("div", "work-title", titleText));
     info.appendChild(top);
-    info.appendChild(el("div", "work-meta", "🎮 " + w.gameTitle));
+    info.appendChild(el("div", "work-meta", "🎮 " + gameText));
     card.appendChild(info);
     card.onclick = () => { activeWork = w; currentId = "start"; historyStack = []; switchView("player"); renderPlayer(); };
     list.appendChild(card);
   });
 }
+
 function renderPlayer() {
-  const s = activeWork.scenes[currentId] || activeWork.scenes.start;
-  document.getElementById("sceneTag").textContent = s.tag;
-  document.getElementById("storyText").textContent = s.text;
+  const scenes = activeWork.scenes || {};
+  const keys = Object.keys(scenes);
+  if (!scenes[currentId] && keys.length > 0) currentId = keys[0];
+  const s = scenes[currentId] || scenes.start;
+  if (!s) return;
+
+  document.getElementById("sceneTag").textContent = s.tag || "SCENE";
+  document.getElementById("storyText").textContent = s.text || "";
   const imgEl = document.getElementById("cardImg");
   if (s.image) { imgEl.src = s.image; imgEl.style.display = "block"; } else { imgEl.style.display = "none"; }
-  const act = document.getElementById("actionArea"), hint = document.getElementById("hintText"); act.innerHTML = "";
+  const act = document.getElementById("actionArea"), hint = document.getElementById("hintText");
+  const prevBtn = document.getElementById("prevBtn"), nextBtn = document.getElementById("nextBtn");
+  act.innerHTML = "";
+  prevBtn.disabled = historyStack.length === 0;
+
   if (s.type === "choice") {
     const d = el("div", "choices");
     if (s.choiceA) { const b = el("button", "choice-btn", s.choiceA); b.onclick = () => goTo(s.targetA); d.appendChild(b); }
     if (s.choiceB) { const b = el("button", "choice-btn", s.choiceB); b.onclick = () => goTo(s.targetB); d.appendChild(b); }
-    act.appendChild(d); hint.textContent = "選択肢をタップ";
+    act.appendChild(d);
+    hint.textContent = "選択肢をタップ";
+    nextBtn.textContent = "次へ →";
+    nextBtn.disabled = true;
   } else if (s.type === "end") {
     const box = el("div", "end-card");
     box.appendChild(el("div", "end-badge", s.endLabel || "GAME PROMOTION"));
-    box.appendChild(el("div", "game-name", activeWork.gameTitle));
-    box.appendChild(el("div", "game-desc", activeWork.gameDesc));
+    box.appendChild(el("div", "game-name", activeWork.gameTitle || "本編ゲーム未設定"));
+    box.appendChild(el("div", "game-desc", activeWork.gameDesc || "本編ゲームの対応機種やアピール文が表示されます"));
     if (activeWork.gameUrl && activeWork.gameUrl.startsWith("http")) {
-      const a = el("a", "store-btn", "▶ 本編ゲームをチェックする"); a.href = activeWork.gameUrl; a.target = "_blank";
+      const a = el("a", "store-btn", "▶ 本編ゲームをチェックする"); a.href = activeWork.gameUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
       box.appendChild(a);
     } else {
       const btnText = activeWork.id === "mywork" ? "✏️ この作品を編集してみる" : "✏️ サンプル体験完了！自分でも作る";
@@ -191,21 +243,66 @@ function renderPlayer() {
       btn.onclick = () => switchView("editor");
       box.appendChild(btn);
     }
-    act.appendChild(box); hint.textContent = "END";
-  } else { hint.textContent = "← スライドで次へ"; }
+    act.appendChild(box);
+    hint.textContent = "END";
+    nextBtn.textContent = "最初から読む";
+    nextBtn.disabled = false;
+  } else {
+    const hasNext = Boolean((s.next && scenes[s.next]) || getFallbackNextId(activeWork, currentId));
+    hint.textContent = "← スライドで次へ";
+    nextBtn.textContent = "次へ →";
+    nextBtn.disabled = !hasNext;
+  }
 }
 
-function goTo(id) { if (!activeWork.scenes[id]) return; historyStack.push(currentId); currentId = id; animateCard(); }
-function nextScene() { const s = activeWork.scenes[currentId]; if (s && s.type === "next" && s.next) goTo(s.next); }
+function goTo(id) {
+  const scenes = activeWork.scenes || {};
+  if (!id || !scenes[id]) return;
+  historyStack.push(currentId);
+  currentId = id;
+  animateCard();
+}
+function restartStory() {
+  const keys = Object.keys(activeWork.scenes || {});
+  historyStack = [];
+  currentId = activeWork.scenes.start ? "start" : (keys[0] || "start");
+  animateCard();
+}
+function nextScene() {
+  const scenes = activeWork.scenes || {};
+  const s = scenes[currentId];
+  if (!s) return;
+  if (s.type === "end") { restartStory(); return; }
+  if (s.type === "next") {
+    const fallbackId = getFallbackNextId(activeWork, currentId);
+    const targetId = (s.next && scenes[s.next]) ? s.next : fallbackId;
+    if (targetId) {
+      goTo(targetId);
+    } else {
+      showToast("次のシーンが設定されていません");
+    }
+  }
+}
 function prevScene() { if (historyStack.length > 0) { currentId = historyStack.pop(); animateCard(); } }
 function animateCard() {
   const c = document.getElementById("card"); c.style.opacity = "0"; c.style.transform = "translateX(-20px)";
   setTimeout(() => { renderPlayer(); c.style.transform = "translateX(20px)"; setTimeout(() => { c.style.opacity = "1"; c.style.transform = "translateX(0)"; }, 30); }, 140);
 }
-function makeInput(val, fn) { const i = el("input", "ed-input"); i.type = "text"; i.value = val || ""; i.oninput = e => fn(e.target.value); return i; }
+function makeInput(val, placeholder, fn) {
+  const i = el("input", "ed-input"); i.type = "text"; i.value = val || ""; i.placeholder = placeholder || "";
+  i.oninput = e => fn(e.target.value); return i;
+}
+function makeTextarea(val, placeholder, cls, fn) {
+  const t = el("textarea", "ed-textarea" + (cls ? " " + cls : "")); t.value = val || ""; t.placeholder = placeholder || "";
+  t.oninput = e => fn(e.target.value); return t;
+}
 function makeSelect(keys, selKey, fn) {
   const sel = el("select", "ed-select");
-  keys.forEach(k => { const o = el("option", "", k + " (" + myWork.scenes[k].tag + ")"); o.value = k; if (k === selKey) o.selected = true; sel.appendChild(o); });
+  keys.forEach((k, i) => {
+    const tag = myWork.scenes[k].tag || "無題";
+    const o = el("option", "", "枠#" + (i + 1) + ": " + k + " (" + tag + ")");
+    o.value = k; if (k === selKey) o.selected = true; sel.appendChild(o);
+  });
   sel.onchange = e => fn(e.target.value); return sel;
 }
 
@@ -218,50 +315,78 @@ function renderEditor() {
   const thInp = el("input", "ed-input"); thInp.type = "file"; thInp.accept = "image/*";
   thInp.onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { myWork.thumb = ev.target.result; }; r.readAsDataURL(f); };
   meta.appendChild(thInp);
-  meta.appendChild(el("div", "field-label", "プレノベ作品タイトル")); meta.appendChild(makeInput(myWork.workTitle, v => myWork.workTitle = v));
-  meta.appendChild(el("div", "field-label", "ジャンル・タグ")); meta.appendChild(makeInput(myWork.genre, v => myWork.genre = v));
-  meta.appendChild(el("div", "field-label", "あらすじ")); meta.appendChild(makeInput(myWork.summary, v => myWork.summary = v));
-  meta.appendChild(el("div", "field-label", "紹介する本編ゲーム名")); meta.appendChild(makeInput(myWork.gameTitle, v => myWork.gameTitle = v));
-  meta.appendChild(el("div", "field-label", "対応機種・アピール文")); meta.appendChild(makeInput(myWork.gameDesc, v => myWork.gameDesc = v));
-  meta.appendChild(el("div", "field-label", "本編ゲームのURL（https://...）")); meta.appendChild(makeInput(myWork.gameUrl, v => myWork.gameUrl = v));
+  meta.appendChild(el("div", "field-note", "※画像は自分の端末内（ブラウザ）にのみ保存され、共有URLには含まれません。"));
+  meta.appendChild(el("div", "field-label", "プレノベ作品タイトル")); meta.appendChild(makeInput(myWork.workTitle, "作品タイトルを入力", v => myWork.workTitle = v));
+  meta.appendChild(el("div", "field-label", "ジャンル・タグ")); meta.appendChild(makeInput(myWork.genre, "ジャンル・タグを入力", v => myWork.genre = v));
+  meta.appendChild(el("div", "field-label", "あらすじ")); meta.appendChild(makeTextarea(myWork.summary, "あらすじを入力", "short", v => myWork.summary = v));
+  meta.appendChild(el("div", "field-label", "紹介する本編ゲーム名")); meta.appendChild(makeInput(myWork.gameTitle, "本編ゲーム名を入力", v => myWork.gameTitle = v));
+  meta.appendChild(el("div", "field-label", "対応機種・アピール文")); meta.appendChild(makeTextarea(myWork.gameDesc, "対応機種やアピール文を入力", "short", v => myWork.gameDesc = v));
+  meta.appendChild(el("div", "field-label", "本編ゲームのURL（https://...）")); meta.appendChild(makeInput(myWork.gameUrl, "https://...", v => myWork.gameUrl = v));
   c.appendChild(meta);
 
   keys.forEach((key, idx) => {
     const s = myWork.scenes[key]; const box = el("div", "editor-box");
     box.appendChild(el("div", "editor-header", "枠 #" + (idx + 1) + "（ID: " + key + "）"));
-    box.appendChild(el("div", "field-label", "見出し")); box.appendChild(makeInput(s.tag, v => s.tag = v));
+    box.appendChild(el("div", "field-label", "見出し")); box.appendChild(makeInput(s.tag, "シーンの見出しを入力", v => s.tag = v));
     box.appendChild(el("div", "field-label", "📷 シーン画像（任意）"));
     const fInp = el("input", "ed-input"); fInp.type = "file"; fInp.accept = "image/*";
     const prev = el("img", "img-preview");
     if (s.image) { prev.src = s.image; prev.style.display = "block"; }
     fInp.onchange = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { s.image = ev.target.result; prev.src = ev.target.result; prev.style.display = "block"; }; r.readAsDataURL(f); };
     box.appendChild(fInp); box.appendChild(prev);
+    box.appendChild(el("div", "field-note", "※シーン画像も端末内保存のみで共有URLには含まれません。"));
     box.appendChild(el("div", "field-label", "本文"));
-    const ta = el("textarea", "ed-textarea"); ta.value = s.text; ta.oninput = e => s.text = e.target.value; box.appendChild(ta);
+    box.appendChild(makeTextarea(s.text, "このシーンの文章やセリフを入力", "", v => s.text = v));
     box.appendChild(el("div", "field-label", "この枠の終わり方"));
     const tSel = el("select", "ed-select");
     [["next", "スライドで次へ"], ["choice", "選択肢（2分岐）"], ["end", "エンディング"]].forEach(p => { const o = el("option", "", p[1]); o.value = p[0]; if (s.type === p[0]) o.selected = true; tSel.appendChild(o); });
-    tSel.onchange = e => { s.type = e.target.value; renderEditor(); }; box.appendChild(tSel);
+    tSel.onchange = e => {
+      s.type = e.target.value;
+      if (s.type === "next" && !s.next) {
+        const nextIdx = idx + 1;
+        if (nextIdx < keys.length) s.next = keys[nextIdx];
+      }
+      renderEditor();
+    };
+    box.appendChild(tSel);
     if (s.type === "next") { box.appendChild(el("div", "field-label", "次の枠")); box.appendChild(makeSelect(keys, s.next, v => s.next = v)); }
     else if (s.type === "choice") {
-      box.appendChild(el("div", "field-label", "選択肢A")); box.appendChild(makeInput(s.choiceA, v => s.choiceA = v));
+      box.appendChild(el("div", "field-label", "選択肢A")); box.appendChild(makeInput(s.choiceA, "選択肢Aのテキストを入力", v => s.choiceA = v));
       box.appendChild(el("div", "field-label", "Aの飛び先")); box.appendChild(makeSelect(keys, s.targetA, v => s.targetA = v));
-      box.appendChild(el("div", "field-label", "選択肢B")); box.appendChild(makeInput(s.choiceB, v => s.choiceB = v));
+      box.appendChild(el("div", "field-label", "選択肢B")); box.appendChild(makeInput(s.choiceB, "選択肢Bのテキストを入力", v => s.choiceB = v));
       box.appendChild(el("div", "field-label", "Bの飛び先")); box.appendChild(makeSelect(keys, s.targetB, v => s.targetB = v));
-    } else if (s.type === "end") { box.appendChild(el("div", "field-label", "エンディング名")); box.appendChild(makeInput(s.endLabel, v => s.endLabel = v)); }
+    } else if (s.type === "end") { box.appendChild(el("div", "field-label", "エンディング名")); box.appendChild(makeInput(s.endLabel, "エンディング名を入力", v => s.endLabel = v)); }
     c.appendChild(box);
   });
 }
 
 function addNewScene() {
-  const id = "s_" + (Object.keys(myWork.scenes).length + 1);
-  myWork.scenes[id] = { tag: "NEW SCENE", text: "新しいシーンの文章を入力。", image: "", type: "end", next: "start", choiceA: "選択肢A", targetA: "start", choiceB: "選択肢B", targetB: "start", endLabel: "END" };
+  const keys = Object.keys(myWork.scenes);
+  const id = "s_" + (keys.length + 1);
+  const prevKey = keys[keys.length - 1];
+  if (prevKey && myWork.scenes[prevKey] && myWork.scenes[prevKey].type === "next" && !myWork.scenes[prevKey].next) {
+    myWork.scenes[prevKey].next = id;
+  }
+  myWork.scenes[id] = { tag: "", text: "", image: "", type: "end", next: "start", choiceA: "", targetA: "start", choiceB: "", targetB: "start", endLabel: "" };
   renderEditor();
+}
+
+function resetMyWork() {
+  if (!confirm("自作データの入力内容を空欄（初期状態）に戻しますか？")) return;
+  myWork = cloneBlankWork();
+  try { localStorage.removeItem("prenove_mywork"); } catch(e) {}
+  renderEditor();
+  showToast("入力内容を空欄に戻しました");
 }
 
 function saveAndPlay() {
   try { localStorage.setItem("prenove_mywork", JSON.stringify(myWork)); } catch(e) {}
-  activeWork = myWork; currentId = "start"; historyStack = []; switchView("player"); renderPlayer();
+  activeWork = myWork;
+  const keys = Object.keys(activeWork.scenes || {});
+  currentId = activeWork.scenes.start ? "start" : (keys[0] || "start");
+  historyStack = [];
+  switchView("player");
+  renderPlayer();
 }
 
 function copyShareUrl() {
@@ -269,21 +394,37 @@ function copyShareUrl() {
   Object.keys(shareObj.scenes).forEach(k => shareObj.scenes[k].image = "");
   const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(shareObj))));
   const url = location.href.split("#")[0] + "#work=" + encoded;
-  if (navigator.clipboard) navigator.clipboard.writeText(url);
-  alert("共有用URLをコピーしました！（※URL共有時はテキストのみ反映されます）");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).catch(() => {});
+  }
+  showToast("共有URLをコピーしました！（※画像は含まれません）");
 }
 
 window.addEventListener("load", () => {
   if (location.hash.startsWith("#work=")) {
-    try { const d = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6))))); activeWork = d; currentId = "start"; switchView("player"); renderPlayer(); return; } catch(e) {}
+    try {
+      const d = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6)))));
+      activeWork = d;
+      const keys = Object.keys((d && d.scenes) || {});
+      currentId = (d && d.scenes && d.scenes.start) ? "start" : (keys[0] || "start");
+      historyStack = [];
+      switchView("player");
+      renderPlayer();
+      return;
+    } catch(e) {}
   }
   renderHome();
 });
 
 const cardArea = document.getElementById("cardArea");
 cardArea.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; });
-cardArea.addEventListener("touchend", e => { const d = touchStartX - e.changedTouches[0].screenX; if (d > 50) nextScene(); if (d < -50) prevScene(); });
+cardArea.addEventListener("touchend", e => {
+  const s = activeWork.scenes[currentId];
+  if (!s || s.type === "choice" || s.type === "end") return;
+  const d = touchStartX - e.changedTouches[0].screenX;
+  if (d > 50) nextScene();
+  if (d < -50) prevScene();
+});
 </script>
 </body>
 </html>
-
